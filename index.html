@@ -212,10 +212,11 @@
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       if (MAZE[r][c] === "#") {
-        walls.push({ x: c * CELL, y: r * CELL, w: CELL, h: CELL });
+        walls.push({ x: c * CELL, y: r * CELL, w: CELL, h: CELL, r, c });
       }
     }
   }
+  const isWall = (r, c) => r >= 0 && r < ROWS && c >= 0 && c < COLS && MAZE[r][c] === "#";
 
   /* ---------- audio ---------- */
   const Sound = {
@@ -612,21 +613,42 @@
     for (let y = 0; y <= H; y += CELL) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
     ctx.stroke();
 
-    // walls
+    // walls — solid blocks with edges only where they meet open space
     for (const w of walls) {
-      ctx.fillStyle = "#202833";
+      ctx.fillStyle = "#1b232e";
       ctx.fillRect(w.x, w.y, w.w, w.h);
-      ctx.fillStyle = "#2b3543";
-      ctx.fillRect(w.x + 2, w.y + 2, w.w - 4, w.h - 4);
-      ctx.strokeStyle = "rgba(120,160,200,.13)";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(w.x + 1.5, w.y + 1.5, w.w - 3, w.h - 3);
-      // rivets
-      ctx.fillStyle = "rgba(150,180,210,.16)";
-      ctx.fillRect(w.x + 6, w.y + 6, 3, 3);
-      ctx.fillRect(w.x + w.w - 9, w.y + 6, 3, 3);
-      ctx.fillRect(w.x + 6, w.y + w.h - 9, 3, 3);
-      ctx.fillRect(w.x + w.w - 9, w.y + w.h - 9, 3, 3);
+
+      const x0 = w.x, y0 = w.y, x1 = w.x + w.w, y1 = w.y + w.h;
+      // top highlight
+      if (!isWall(w.r - 1, w.c)) {
+        ctx.fillStyle = "#39485a";
+        ctx.fillRect(x0, y0, w.w, 3);
+        ctx.fillStyle = "rgba(140,180,220,.20)";
+        ctx.fillRect(x0, y0, w.w, 1);
+      }
+      // bottom shade
+      if (!isWall(w.r + 1, w.c)) {
+        ctx.fillStyle = "#0f151d";
+        ctx.fillRect(x0, y1 - 3, w.w, 3);
+      }
+      // left edge
+      if (!isWall(w.r, w.c - 1)) {
+        ctx.fillStyle = "#2a3543";
+        ctx.fillRect(x0, y0, 2, w.h);
+      }
+      // right edge
+      if (!isWall(w.r, w.c + 1)) {
+        ctx.fillStyle = "#101821";
+        ctx.fillRect(x1 - 2, y0, 2, w.h);
+      }
+      // rivets on corners of open edges
+      ctx.fillStyle = "rgba(150,185,220,.14)";
+      const dots = [];
+      if (!isWall(w.r - 1, w.c) && !isWall(w.r, w.c - 1)) dots.push([x0 + 7, y0 + 7]);
+      if (!isWall(w.r - 1, w.c) && !isWall(w.r, w.c + 1)) dots.push([x1 - 9, y0 + 7]);
+      if (!isWall(w.r + 1, w.c) && !isWall(w.r, w.c - 1)) dots.push([x0 + 7, y1 - 9]);
+      if (!isWall(w.r + 1, w.c) && !isWall(w.r, w.c + 1)) dots.push([x1 - 9, y1 - 9]);
+      for (const d of dots) ctx.fillRect(d[0], d[1], 2.5, 2.5);
     }
 
     // particles (under tanks)
