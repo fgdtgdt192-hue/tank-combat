@@ -1,0 +1,28 @@
+{
+  "name": "معركة الدبابات — Tank Combat",
+  "short_name": "دبابات",
+  "description": "لعبة دبابات حربية بأسلوب أتاري الكلاسيكي، مصممة للجوال باللمس.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "categories": ["games", "action"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
