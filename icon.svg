@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141b24"/>
+      <stop offset="1" stop-color="#070a0d"/>
+    </linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#69ecff"/>
+      <stop offset="1" stop-color="#128aa8"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <g opacity=".35" stroke="#2b3a4a" stroke-width="4">
+    <path d="M96 128h72M96 384h72M344 128h72M344 384h72"/>
+  </g>
+
+  <g filter="url(#glow)">
+    <!-- treads -->
+    <rect x="126" y="188" width="260" height="46" rx="14" fill="#1b2530" stroke="#3a4c5e" stroke-width="6"/>
+    <rect x="126" y="278" width="260" height="46" rx="14" fill="#1b2530" stroke="#3a4c5e" stroke-width="6"/>
+    <!-- hull -->
+    <rect x="118" y="206" width="240" height="100" rx="24" fill="url(#hull)" stroke="#c9fbff" stroke-width="5"/>
+    <!-- turret -->
+    <circle cx="238" cy="256" r="42" fill="#0e6c85" stroke="#c9fbff" stroke-width="5"/>
+    <!-- barrel -->
+    <rect x="272" y="243" width="112" height="26" rx="8" fill="#dff7ff"/>
+    <rect x="376" y="236" width="26" height="40" rx="8" fill="#9fd8e6"/>
+  </g>
+
+  <!-- ricochet bullets -->
+  <g fill="#ffcf8a" filter="url(#glow)">
+    <circle cx="404" cy="150" r="13"/>
+    <circle cx="110" cy="356" r="10"/>
+    <circle cx="86" cy="150" r="7"/>
+  </g>
+</svg>
